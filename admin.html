@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academix Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <div id="toast-container"></div>
+
+        <!-- Admin Dashboard View -->
+        <div id="admin-dashboard" class="view layout-dashboard active">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>👨‍🏫 Admin Panel</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-target="admin-students">👥 Students</button>
+                    <button class="nav-item" data-target="admin-questions">📝 Question Bank</button>
+                    <button class="nav-item" data-target="admin-quiz">🎯 Assign Quiz</button>
+                    <button class="nav-item" data-target="admin-pending">⌛ Validations <span id="pending-badge" class="badge">0</span></button>
+                    <button class="nav-item" data-target="admin-history">📊 History</button>
+                    <button class="nav-item" data-target="admin-settings">⚙️ Data (In/Out)</button>
+                    <button class="nav-item" data-target="admin-passwords">🔑 Change Password</button>
+                </nav>
+                <div class="sidebar-footer">
+                    <button id="btn-admin-logout" class="btn btn-danger btn-block">🚪 Logout</button>
+                </div>
+            </aside>
+            <main class="main-content">
+                <!-- Section: Student Management -->
+                <section id="admin-students" class="dashboard-section active">
+                    <div class="section-header">
+                        <h2>Student Management</h2>
+                        <div class="form-actions" style="gap: 0.75rem;">
+                            <button id="btn-add-student" class="btn btn-primary">➕ Add Student</button>
+                        </div>
+                    </div>
+
+                    <!-- Add Student Form (Hidden by default) -->
+                    <div id="add-student-panel" class="card form-panel hidden">
+                        <h3>Add New Student</h3>
+                        <form id="add-student-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" id="new-student-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Student ID</label>
+                                    <input type="text" id="new-student-id" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <input type="text" id="new-student-password" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Student</button>
+                                <button type="button" id="btn-cancel-add-student"
+                                    class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Password</th>
+                                    <th>Generate Report</th>
+                                    <th>Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Question Bank -->
+                <section id="admin-questions" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Question Bank</h2>
+                        <button id="btn-add-question" class="btn btn-primary">➕ Add Question</button>
+                    </div>
+
+                    <div id="add-question-panel" class="card form-panel hidden">
+                        <h3>Add New Question</h3>
+                        <form id="add-question-form">
+                            <div class="form-group">
+                                <label>Question Type</label>
+                                <select id="new-question-type">
+                                    <option value="MCQ">MCQ (Multiple Choice)</option>
+                                    <option value="Subjective">Subjective (Written)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Question Text</label>
+                                <textarea id="new-question-text" rows="3" required></textarea>
+                            </div>
+
+                            <!-- MCQ specific fields -->
+                            <div id="mcq-fields">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Option A</label>
+                                        <input type="text" id="opt-a" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Option B</label>
+                                        <input type="text" id="opt-b" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Option C</label>
+                                        <input type="text" id="opt-c" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Option D</label>
+                                        <input type="text" id="opt-d" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Correct Option</label>
+                                    <select id="correct-option">
+                                        <option value="A">Option A</option>
+                                        <option value="B">Option B</option>
+                                        <option value="C">Option C</option>
+                                        <option value="D">Option D</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Subjective specific fields -->
+                            <div id="subjective-fields" class="hidden">
+                                <div class="form-group">
+                                    <label>Model Answer (for reference)</label>
+                                    <textarea id="model-answer" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Question</button>
+                                <button type="button" id="btn-cancel-add-question"
+                                    class="btn btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <table class="data-table" id="questions-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Question Text</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Quiz Assignment -->
+                <section id="admin-quiz" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Assign Quiz</h2>
+                    </div>
+                    <div class="card">
+                        <div class="summary-grid">
+                            <div class="summary-tile">
+                                <span class="summary-label">Total Students</span>
+                                <strong id="summary-total-students">0</strong>
+                            </div>
+                            <div class="summary-tile">
+                                <span class="summary-label">Active Quiz</span>
+                                <strong id="summary-active-quiz">None</strong>
+                            </div>
+                            <div class="summary-tile">
+                                <span class="summary-label">Submissions</span>
+                                <strong id="summary-submissions">0</strong>
+                            </div>
+                            <div class="summary-tile">
+                                <span class="summary-label">Pending / Graded</span>
+                                <strong id="summary-pending-graded">0 / 0</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <form id="assign-quiz-form">
+                            <p class="text-muted" id="quiz-availability-text">Select MCQs from the bank, set the minimum correct answers required to pass, then assign the quiz to all students.</p>
+                            <div class="quiz-actions">
+                                <button type="button" id="btn-open-add-mcq" class="btn btn-primary btn-sm">➕ Add
+                                    MCQ</button>
+                                <button type="button" id="btn-select-all-quiz-questions"
+                                    class="btn btn-secondary btn-sm">Select All MCQs</button>
+                                <button type="button" id="btn-clear-quiz-questions"
+                                    class="btn btn-secondary btn-sm">Clear Selection</button>
+                                <span id="quiz-selected-count" class="text-muted">0 selected</span>
+                            </div>
+                            <div id="quiz-question-picker" class="quiz-question-picker mt-2">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="form-group mt-2">
+                                <label for="quiz-pass-threshold">Minimum Correct MCQs to Pass</label>
+                                <input type="number" id="quiz-pass-threshold" min="1" value="1" style="width:200px;" required>
+                                <span class="text-muted text-sm"> (Students must answer at least this many MCQs correctly to pass)</span>
+                            </div>
+                            <div class="form-actions mt-2" style="gap: 0.75rem;">
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-assign-quiz-submit">✅ Assign Quiz</button>
+                                <button type="button" id="btn-deactivate-quiz" class="btn btn-danger hidden">🛑 Deactivate Current Quiz</button>
+                            </div>
+                        </form>
+
+                        <div id="active-quiz-status" class="card" style="background-color: var(--bg-hover);">
+                            <!-- Status updated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Pending Validations -->
+                <section id="admin-pending" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Pending Validations</h2>
+                    </div>
+                    
+                    <div id="validation-list">
+                        <div class="card">
+                            <table class="data-table" id="pending-validations-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Submitted At</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="validation-detail" class="card hidden">
+                        <div class="section-header">
+                            <h3 id="val-student-name">Grading Student</h3>
+                            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('validation-list').classList.remove('hidden'); document.getElementById('validation-detail').classList.add('hidden');">Back to List</button>
+                        </div>
+                        <div id="val-questions-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Student History -->
+                <section id="admin-history" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Student History Viewer</h2>
+                    </div>
+                    <div class="card">
+                        <div class="form-group">
+                            <label>Select Student</label>
+                            <select id="history-student-select">
+                                <option value="">-- Select a student --</option>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div id="student-history-container" class="mt-2">
+                            <table class="data-table hidden" id="student-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Score</th>
+                                        <th>Percentage</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <p id="no-history-msg" class="text-muted hidden">No history found for this student.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Settings / Data -->
+                <section id="admin-settings" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Data Management</h2>
+                    </div>
+                    <div class="card">
+                        <h3>Export Data</h3>
+                        <p class="text-muted mb-1">Download all application data as a TXT file.</p>
+                        <button id="btn-export-data" class="btn btn-primary">⬇️ Export Data</button>
+
+                        <hr>
+
+                        <h3>Import Data</h3>
+                        <p class="text-muted mb-1">Restore application data from a TXT file. This will overwrite
+                            current data.</p>
+                        <div class="form-row align-items-center">
+                            <input type="file" id="import-file" accept=".txt">
+                            <button id="btn-import-data" class="btn btn-danger">⬆️ Import Data</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Change Password -->
+                <section id="admin-passwords" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Change Password</h2>
+                    </div>
+
+                    <!-- Admin Password Change -->
+                    <div class="card">
+                        <h3>Admin Password</h3>
+                        <p class="text-muted mb-2">Change your admin login password.</p>
+                        <form id="change-admin-password-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="admin-current-pw">Current Password</label>
+                                    <input type="password" id="admin-current-pw" placeholder="Enter current password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-new-pw">New Password</label>
+                                    <input type="password" id="admin-new-pw" placeholder="Enter new password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-confirm-pw">Confirm New Password</label>
+                                    <input type="password" id="admin-confirm-pw" placeholder="Re-enter new password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Admin Password</button>
+                        </form>
+                    </div>
+
+                    <hr>
+
+                    <!-- Student Password Change -->
+                    <div class="card">
+                        <h3>Student Password</h3>
+                        <p class="text-muted mb-2">Change a student's login password.</p>
+                        <form id="change-student-password-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pw-student-select">Select Student</label>
+                                    <select id="pw-student-select" required>
+                                        <option value="">-- Select a student --</option>
+                                        <!-- Populated by JS -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-new-pw">New Password</label>
+                                    <input type="password" id="student-new-pw" placeholder="Enter new password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-confirm-pw">Confirm New Password</label>
+                                    <input type="password" id="student-confirm-pw" placeholder="Re-enter new password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Student Password</button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

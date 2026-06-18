@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academix Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <div id="toast-container"></div>
+
+        <!-- Student Dashboard View -->
+        <div id="student-dashboard" class="view layout-dashboard active">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>👨‍🎓 Student Portal</h2>
+                    <p id="student-nav-name" class="text-sm text-muted">Welcome!</p>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-target="student-home">🏠 Home</button>
+                </nav>
+                <div class="sidebar-footer">
+                    <button id="btn-student-logout" class="btn btn-danger btn-block">🚪 Logout</button>
+                </div>
+            </aside>
+            <main class="main-content">
+                <!-- Section: Home (Quiz Portal) -->
+                <section id="student-home" class="dashboard-section active">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                    </div>
+
+                    <div id="no-quiz-card" class="card text-center py-4">
+                        <div class="text-4xl mb-2">😴</div>
+                        <h3>No Active Quiz</h3>
+                        <p class="text-muted">Your teacher has not assigned an active quiz right now.</p>
+                    </div>
+
+                    <div id="start-quiz-card" class="card text-center py-4 hidden">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <h3>Quiz Available!</h3>
+                        <p class="text-muted mb-2">A new quiz has been assigned.</p>
+                        <button id="btn-start-quiz" class="btn btn-primary btn-lg">Start Quiz Now</button>
+                    </div>
+
+                    <!-- Quiz Taking Interface -->
+                    <div id="quiz-taking-container" class="card hidden">
+                        <div class="quiz-header">
+                            <h3>Question <span id="current-q-num">1</span> of <span id="total-q-num">10</span></h3>
+                            <div class="progress-bar">
+                                <div id="quiz-progress" class="progress-fill" style="width: 10%;"></div>
+                            </div>
+                        </div>
+
+                        <div id="question-display" class="my-2">
+                            <p id="q-text" class="text-lg mb-2">Question text goes here?</p>
+
+                            <div id="q-mcq-options" class="options-grid hidden">
+                                <!-- Radio buttons populated by JS -->
+                            </div>
+
+                            <div id="q-subjective-input" class="hidden">
+                                <textarea id="subj-answer" rows="5" class="w-100"
+                                    placeholder="Type your answer here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions mt-2">
+                            <!-- Next / Submit Button -->
+                            <button id="btn-next-question" class="btn btn-primary">Next Question ➡️</button>
+                            <button id="btn-submit-quiz" class="btn btn-success hidden">Submit Quiz ✅</button>
+                        </div>
+                    </div>
+
+                    <!-- Post-Quiz Pending Review -->
+                    <div id="quiz-pending-card" class="card text-center py-4 hidden">
+                        <div class="text-4xl mb-2">⏳</div>
+                        <h3>Quiz Submitted</h3>
+                        <p class="text-muted">Your quiz is pending teacher validation. Check back later in your history.
+                        </p>
+                    </div>
+
+                    <div id="quiz-result-ready-card" class="card text-center py-4 hidden">
+                        <div class="text-4xl mb-2">📣</div>
+                        <h3>Result Ready</h3>
+                        <p id="quiz-result-summary" class="text-muted mb-2">Your quiz has been checked by the admin.</p>
+                        <button id="btn-view-latest-result" class="btn btn-primary">View Score</button>
+                    </div>
+                    <div class="section-header mt-2">
+                        <h2>Past Quizzes</h2>
+                    </div>
+                    <div class="card">
+                        <table class="data-table" id="my-history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section: Detailed Result View -->
+                <section id="student-result-detail" class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Quiz Result</h2>
+                        <button id="btn-back-to-history" class="btn btn-secondary btn-sm">Back to Dashboard</button>
+                    </div>
+
+                    <div class="card text-center mb-2">
+                        <h1 id="res-score" class="text-3xl mb-1">17/20</h1>
+                        <p id="res-percentage" class="text-xl mb-1">85%</p>
+                        <div id="res-status" class="badge badge-success">PASS</div>
+                    </div>
+
+                    <div id="res-breakdown-container" class="card">
+                        <h3>Question Breakdown</h3>
+                        <div id="res-questions-list" class="mt-2">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

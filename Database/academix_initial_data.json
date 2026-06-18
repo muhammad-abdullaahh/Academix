@@ -1,0 +1,19 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "admin123"
+  },
+  "students": [
+    {
+      "name": "Sample Student",
+      "id": "STU001",
+      "password": "pass123"
+    }
+  ],
+  "questions": [],
+  "activeQuiz": null,
+  "submissions": [],
+  "results": [],
+  "currentUser": null,
+  "currentQuizState": null
+}
