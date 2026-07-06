@@ -70,3 +70,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 });
+
+// Disable right-click globally to prevent user from easily inspecting element
+document.addEventListener('contextmenu', event => event.preventDefault());
